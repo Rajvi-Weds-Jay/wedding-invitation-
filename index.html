@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajvi & Jay - Wedding Invitation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght=0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Indian wedding & UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            /* Luxurious rich burgundy to deep black royal Indian wedding background gradient */
+            background: radial-gradient(circle at center, #23040c 0%, #0c0003 60%, #020001 100%);
+            overflow-x: hidden;
+        }
+        .font-cursive {
+            font-family: 'Great Vibes', cursive;
+        }
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .font-royal {
+            font-family: 'Cinzel Decorative', serif;
+        }
+        /* Custom golden gradients & shadows */
+        .gold-text {
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            display: inline-block; /* Prevents vertical clipping of cursive glyphs */
+        }
+        .gold-border {
+            border-image: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #AA771C) 1;
+        }
+        .gold-bg {
+            background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #AA771C);
+        }
+        /* Envelope animation styles */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+        .envelope {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s ease;
+        }
+        .envelope.open {
+            transform: translateY(120px) rotateX(0deg);
+        }
+        /* Glow effect */
+        .glow {
+            text-shadow: 0 0 10px rgba(191, 149, 63, 0.4);
+        }
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Pulse for music */
+        @keyframes ripple {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .music-ripple::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid #BF953F;
+            animation: ripple 2s infinite ease-out;
+        }
+        /* Rotating animation */
+        .animate-spin-slow {
+            animation: spin 20s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen relative p-2 md:p-6">
+
+    <!-- Canvas Background for Falling Petals -->
+    <canvas id="petal-canvas" class="absolute top-0 left-0 w-full h-full pointer-events-none z-10"></canvas>
+
+    <!-- Background Music Element (Premium Trending Romantic Instrumental BGM) -->
+    <audio id="bg-music" loop preload="auto" src="https://coldblood84835.github.io/rajvi-jay-wedding/Romantic-Day-chosic.com_.mp3"></audio>
+
+    <!-- Music Control Float -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button id="music-toggle" class="music-ripple bg-neutral-900 border border-amber-500/50 text-amber-500 p-3.5 rounded-full shadow-lg shadow-amber-950/40 hover:bg-neutral-800 transition duration-300 flex items-center justify-center focus:outline-none">
+            <i id="music-icon" class="fas fa-volume-mute text-lg"></i>
+        </button>
+    </div>
+
+    <!-- Main Container styled like an elegant mobile viewport (New Burgundy Velvet gradient body) -->
+    <div class="w-full max-w-md bg-gradient-to-b from-[#24030b] via-[#0d0003] to-[#190107] rounded-3xl border-2 border-amber-500/30 shadow-[0_0_55px_rgba(191,149,63,0.22)] overflow-hidden relative z-20">
+        
+        <!-- ================= ENVELOPE COVER (START) ================= -->
+        <div id="envelope-section" class="flex flex-col items-center justify-center min-h-[85vh] p-6 relative overflow-hidden transition-all duration-1000 ease-in-out">
+            <!-- Royal background graphics (Removed any bride/girl photos) -->
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(191,149,63,0.12)_0%,transparent_75%)]"></div>
+            
+            <!-- Traditional Mandala Vector -->
+            <div class="relative w-full flex flex-col items-center justify-center mb-6">
+                <!-- Golden Rotating Mandala -->
+                <div class="w-48 h-48 rounded-full border border-dashed border-amber-500/30 flex items-center justify-center animate-spin-slow absolute">
+                    <div class="w-40 h-40 rounded-full border border-double border-amber-500/40 flex items-center justify-center">
+                        <div class="w-32 h-32 rounded-full border border-amber-500/20"></div>
+                    </div>
+                </div>
+                <!-- Motifs with enhanced letter spacing and vertical padding to prevent glyph clipping -->
+                <div class="z-10 text-center text-amber-400 p-4">
+                    <span class="text-4xl block mb-2">✨</span>
+                    <span class="font-cursive text-6xl gold-text block py-2 px-4 leading-normal">Rajvi</span>
+                    <span class="text-xs tracking-[0.3em] text-amber-300 block my-2 font-medium">WED</span>
+                    <span class="font-cursive text-6xl gold-text block py-2 px-4 leading-normal">Jay</span>
+                    <span class="text-4xl block mt-2">✨</span>
+                </div>
+            </div>
+
+            <!-- Envelope graphic -->
+            <div class="envelope-wrapper relative w-full max-w-[280px] h-[180px] mt-8 cursor-pointer flex justify-center items-center" onclick="openEnvelope()">
+                <div id="envelope" class="envelope w-full h-full bg-gradient-to-br from-amber-900 to-stone-900 border border-amber-500/30 rounded-lg flex flex-col justify-center items-center shadow-2xl relative">
+                    <!-- Flaps of the envelope -->
+                    <div class="absolute top-0 left-0 w-full h-0 border-t-[90px] border-t-amber-800/20 border-x-[140px] border-x-transparent z-20 pointer-events-none transition-transform duration-500 origin-top" id="envelope-flap"></div>
+                    <div class="absolute bottom-0 left-0 w-full h-0 border-b-[90px] border-b-amber-700/20 border-x-[140px] border-x-transparent z-20 pointer-events-none"></div>
+                    
+                    <!-- Wax Seal Badge -->
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-yellow-500 via-amber-600 to-yellow-600 border border-yellow-300 flex items-center justify-center shadow-lg transform hover:scale-110 transition duration-300 z-30 animate-pulse">
+                        <span class="text-white font-royal text-xl">R&J</span>
+                    </div>
+                    <p class="text-stone-300 text-xs tracking-widest uppercase mt-4 z-30 font-medium">Click to Open</p>
+                </div>
+            </div>
+            
+            <p class="text-stone-400 text-xs text-center mt-6 max-w-xs font-light">We request the pleasure of your company to celebrate the union of our beloved sister and brother-in-law.</p>
+        </div>
+        <!-- ================= ENVELOPE COVER (END) ================= -->
+
+        <!-- ================= INVITATION CONTENT (HIDDEN UNTIL OPENED) ================= -->
+        <div id="invitation-content" class="hidden opacity-0 transition-opacity duration-1000 ease-in-out">
+            
+            <!-- Cover Header -->
+            <header class="text-center pt-8 pb-6 px-4 relative flex flex-col items-center bg-gradient-to-b from-amber-950/40 via-rose-950/20 to-transparent border-b border-amber-500/10 shadow-[inset_0_10px_30px_rgba(191,149,63,0.05)]">
+                <div class="text-amber-500/60 text-xs tracking-[0.25em] uppercase mb-1">Shree Ganeshay Namah</div>
+                
+                <!-- Premium Custom Inline Ganesha SVG (Replaced unreliable external PNG) -->
+                <div class="flex justify-center my-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-16 h-16 filter drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]">
+                        <defs>
+                            <linearGradient id="ganesha-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#BF953F" />
+                                <stop offset="25%" stop-color="#FCF6BA" />
+                                <stop offset="50%" stop-color="#B38728" />
+                                <stop offset="75%" stop-color="#FBF5B7" />
+                                <stop offset="100%" stop-color="#AA771C" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Ganesha Artistic Luxury Line Work -->
+                        <path d="M50 8 L54 18 L46 18 Z" fill="url(#ganesha-gold)" />
+                        <path d="M41 19 C41 19 50 14 59 19 C59 19 50 22 41 19 Z" fill="url(#ganesha-gold)" />
+                        <!-- Ears and head contours -->
+                        <path d="M35 28 C18 26 20 44 31 44 C34 35 39 30 50 30 C61 30 66 35 69 44 C80 44 82 26 65 28" fill="none" stroke="url(#ganesha-gold)" stroke-width="2.5" stroke-linecap="round" />
+                        <!-- Trunk & Head curve -->
+                        <path d="M50 30 C45 44 41 49 41 58 C41 68 56 72 56 63 C56 57 48 54 48 48" fill="none" stroke="url(#ganesha-gold)" stroke-width="3" stroke-linecap="round" />
+                        <!-- Tilak details -->
+                        <path d="M50 21 L52 27 L48 27 Z" fill="url(#ganesha-gold)" />
+                        <path d="M46 24 Q50 26 54 24" fill="none" stroke="url(#ganesha-gold)" stroke-width="1.2" />
+                        <!-- Left Tusk detail -->
+                        <path d="M42 43 L37 44" fill="none" stroke="url(#ganesha-gold)" stroke-width="2" stroke-linecap="round" />
+                        <!-- Modak point -->
+                        <circle cx="58" cy="54" r="2.5" fill="url(#ganesha-gold)" />
+                    </svg>
+                </div>
+                
+                <h1 class="font-royal text-xl tracking-[0.2em] text-amber-500 font-bold mt-2">WEDDING INVITATION</h1>
+                <div class="w-32 h-[1px] bg-gradient-to-r from-transparent via-amber-500 to-transparent mx-auto mt-2"></div>
+            </header>
+
+            <!-- Royal Monogram Emblem -->
+            <section class="px-6 py-6 text-center relative">
+                <div class="absolute top-0 right-4 text-6xl text-amber-500/5 font-cursive">Love</div>
+                
+                <!-- Ornate Royal Crest -->
+                <div class="flex justify-center items-center mb-6">
+                    <div class="relative w-44 h-44 flex items-center justify-center">
+                        <!-- Golden outer glowing ring -->
+                        <div class="absolute inset-0 rounded-full border-2 border-double border-amber-500/30 animate-spin-slow"></div>
+                        <!-- Outer starry/dot ring -->
+                        <div class="absolute inset-2 rounded-full border border-dashed border-yellow-400/20"></div>
+                        <!-- Inner royal solid frame -->
+                        <div class="absolute inset-4 rounded-full bg-gradient-to-b from-stone-900 to-neutral-950 border-2 border-amber-500/50 flex flex-col justify-center items-center shadow-2xl">
+                            <!-- Traditional Paisley Icon/Flourish -->
+                            <i class="fas fa-feather-alt text-amber-500/40 text-lg mb-1 transform rotate-45"></i>
+                            <!-- Monogram with custom padding -->
+                            <div class="font-royal text-4xl gold-text font-black tracking-widest pl-2">R & J</div>
+                            <!-- Tiny Lotus Motif -->
+                            <div class="text-xs text-amber-500/60 mt-1">
+                                <i class="fas fa-spa"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <h2 class="font-serif-title text-3.5xl font-bold tracking-wide text-white">
+                        <span class="gold-text px-1">Rajvi</span> <span class="text-amber-500 text-2xl font-cursive">&</span> <span class="gold-text px-1">Jay</span>
+                    </h2>
+                    <!-- Elegant Monogram Hashtag Display (Upgraded to solid glowing gold gradient badge) -->
+                    <div class="py-1.5 px-3 bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#AA771C] rounded-full max-w-[150px] mx-auto mt-2 mb-4 shadow-[0_2px_12px_rgba(191,149,63,0.35)] border border-yellow-200/40">
+                        <span class="text-[11px] font-extrabold text-neutral-950 tracking-widest uppercase block">#jayraj7726</span>
+                    </div>
+                    <p class="text-stone-400 text-xs font-light tracking-[0.15em] max-w-xs mx-auto pt-1">Together with their families, joyfully invite you to celebrate their wedding ceremonies.</p>
+                </div>
+            </section>
+
+            <!-- Navigation Tabs for Events (Upgraded to 3-tab layout) -->
+            <div class="px-6 my-4 hidden">
+                <div class="flex bg-[#1f030a] rounded-xl p-1.5 border border-amber-500/20 shadow-inner">
+                    <button id="tab-sthapan" class="flex-1 py-3 text-center rounded-lg transition duration-300 font-semibold text-[10px] sm:text-xs tracking-wider uppercase bg-amber-500 text-neutral-950" onclick="switchTab('sthapan')">
+                        🕉️ Vidhi & Muhrat
+                    </button>
+                    <button id="tab-haldi" class="flex-1 py-3 text-center rounded-lg transition duration-300 font-semibold text-[10px] sm:text-xs tracking-wider uppercase text-stone-400" onclick="switchTab('haldi')">
+                        💛 Haldi
+                    </button>
+                    <button id="tab-wedding" class="flex-1 py-3 text-center rounded-lg transition duration-300 font-semibold text-[10px] sm:text-xs tracking-wider uppercase text-stone-400" onclick="switchTab('wedding')">
+                        ❤️ Wedding
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= DYNAMIC EVENTS TABLE: STHAPAN & MUHRAT (TAB CONTENT) ================= -->
+            <section id="content-sthapan" class="px-6 py-4 hidden">
+                <div class="bg-gradient-to-b from-amber-500/10 to-transparent border border-yellow-500/30 rounded-2xl p-6 relative overflow-hidden shadow-xl space-y-6">
+                    <!-- Mandala vector backdrop corner -->
+                    <div class="absolute -top-10 -right-10 w-24 h-24 border border-yellow-500/10 rounded-full pointer-events-none"></div>
+                    
+                    <div class="flex items-center justify-between border-b border-yellow-500/10 pb-3">
+                        <span class="text-amber-400 text-xs font-bold tracking-widest uppercase">Ceremonies</span>
+                        <span class="text-xs font-semibold text-white tracking-widest uppercase">06 / 07 / 2026 <span class="text-yellow-400 font-medium block text-[9px] text-right mt-0.5">Monday</span></span>
+                    </div>
+
+                    <!-- Ganesh Sthapana Event -->
+                    <div class="space-y-2 border-b border-yellow-500/10 pb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-yellow-500 text-base">🕉️</span>
+                            <h4 class="font-serif-title text-lg text-yellow-400 font-bold">Ganesh Sthapana</h4>
+                        </div>
+                        <div class="flex justify-between text-xs text-stone-300">
+                            <span>Time: <strong class="text-white">07:15 AM</strong></span>
+                        </div>
+                        
+                        <!-- Map Redirection Trigger for Sthapana & Mandap -->
+                        <a href="https://maps.app.goo.gl/eeSnSyBoTm66kZpw8" 
+                           target="_blank" 
+                           class="mt-2 inline-flex items-center space-x-2 bg-neutral-900 hover:bg-neutral-800 border border-yellow-500/30 text-yellow-400 hover:text-yellow-300 font-semibold text-[10px] px-3.5 py-2 rounded-lg transition duration-300 shadow-sm uppercase tracking-wider">
+                            <i class="fas fa-map-marked-alt text-xs"></i>
+                            <span>Directions to Mandap Residence</span>
+                        </a>
+                    </div>
+
+                    <!-- Mandap Muhrat Event -->
+                    <div class="space-y-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-yellow-500 text-base">🪷</span>
+                            <h4 class="font-serif-title text-lg text-yellow-400 font-bold">Mandap Muhrat</h4>
+                        </div>
+                        <div class="flex justify-between text-xs text-stone-300">
+                            <span>Time: <strong class="text-white">07:30 AM</strong></span>
+                        </div>
+                        
+                        <!-- Shared map redirection info -->
+                        <a href="https://maps.app.goo.gl/eeSnSyBoTm66kZpw8" 
+                           target="_blank" 
+                           class="mt-2 inline-flex items-center space-x-2 bg-neutral-900 hover:bg-neutral-800 border border-yellow-500/30 text-yellow-400 hover:text-yellow-300 font-semibold text-[10px] px-3.5 py-2 rounded-lg transition duration-300 shadow-sm uppercase tracking-wider">
+                            <i class="fas fa-map-marked-alt text-xs"></i>
+                            <span>Directions to Mandap Residence</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= DYNAMIC EVENTS TABLE: HALDI CEREMONY (TAB CONTENT) ================= -->
+            <section id="content-haldi" class="px-6 py-4 hidden">
+                <div class="bg-gradient-to-b from-amber-500/10 to-transparent border border-yellow-500/30 rounded-2xl p-6 relative overflow-hidden shadow-xl space-y-4">
+                    <!-- Mandala vector backdrop corner -->
+                    <div class="absolute -top-10 -right-10 w-24 h-24 border border-yellow-500/10 rounded-full pointer-events-none"></div>
+
+                    <div class="flex items-center justify-between border-b border-yellow-500/10 pb-3">
+                        <span class="text-amber-400 text-xs font-bold tracking-widest uppercase">Haldi Rasam</span>
+                        <span class="text-xs font-semibold text-white tracking-widest uppercase">06 / 07 / 2026 <span class="text-yellow-400 font-medium block text-[9px] text-right mt-0.5">Monday</span></span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-yellow-500 text-base">💛</span>
+                            <h4 class="font-serif-title text-lg text-yellow-400 font-bold">Haldi Ceremony</h4>
+                        </div>
+                        <p class="text-stone-400 text-xs leading-relaxed">Let's smear the couple in sunshine and warm wishes. Prepare to be drenched in yellow & loads of love!</p>
+                        <div class="text-xs text-stone-300">
+                            <span>Time: <strong class="text-white">10:30 AM to 01:30 PM</strong></span>
+                        </div>
+
+                        <!-- Meritorious Restaurant Venue segment -->
+                        <div class="bg-neutral-900/80 border border-yellow-500/20 rounded-xl p-4 shadow-md mt-3">
+                            <div class="space-y-1">
+                                <span class="text-[9px] tracking-wider text-yellow-400 font-semibold block uppercase">Haldi Venue</span>
+                                <h4 class="font-serif-title text-sm text-white font-bold">Meritorious Restaurant</h4>
+                                <p class="text-[11px] text-stone-400 leading-snug">Drive In Rd, Sarvottam Nagar Society, Navrangpura, Ahmedabad</p>
+                            </div>
+                            
+                            <!-- Meritorious Map Redirection Trigger Button -->
+                            <a href="https://www.google.com/maps?rlz=1C1GCEA_enIN1105IN1106&gs_lcrp=EgZjaHJvbWUqFAgBEC4YChgLGK8BGMcBGIAEGI4FMgYIABBFGDkyFAgBEC4YChgLGK8BGMcBGIAEGI4FMgsIAhAAGAoYCxiABDIOCAMQABgKGAsYsQMYgAQyEQgEEC4YChgLGK8BGMcBGIAEMgsIBRAAGAoYCxiABDILCAYQABgKGAsYgAQyCwgHEAAYChgLGIAEMgsICBAAGAoYCxiABNIBCDQxMjFqMGo3qAIAsAIA&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=Kf___z_1hF45MXXM4UgV9ttU&daddr=1,+2,+Drive+In+Rd,+Sarvottam+Nagar+Society,+Navrangpura,+Ahmedabad,+Gujarat+380009" 
+                               target="_blank" 
+                               class="mt-3.5 w-full bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-neutral-900 font-semibold text-xs py-3 rounded-lg flex items-center justify-center space-x-2 transition duration-300 shadow-md uppercase tracking-wider">
+                                <span>Directions to Meritorious Restaurant</span>
+                                <i class="fas fa-chevron-right text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= DYNAMIC EVENTS TABLE: WEDDING CEREMONY CARD (TAB CONTENT) ================= -->
+            <section id="content-wedding" class="px-6 py-4">
+                <div class="bg-gradient-to-b from-rose-950/20 to-transparent border border-red-500/30 rounded-2xl p-6 relative overflow-hidden shadow-xl space-y-5">
+                    <!-- Mandala vector backdrop corner -->
+                    <div class="absolute -top-10 -right-10 w-24 h-24 border border-red-500/10 rounded-full pointer-events-none"></div>
+                    
+                    <div class="flex items-center justify-between border-b border-red-500/10 pb-3">
+                        <span class="bg-red-500/20 text-red-400 text-[10px] font-semibold tracking-widest px-3 py-1 rounded-full uppercase">Vivah Sanskar</span>
+                        <span class="text-xs font-semibold text-white tracking-widest uppercase">07 / 07 / 2026 <span class="text-red-400 font-medium block text-[9px] text-right mt-0.5">Tuesday</span></span>
+                    </div>
+
+                    <h3 class="font-serif-title text-2xl text-red-400 font-bold mb-1">The Wedding</h3>
+                    <p class="text-stone-300 text-xs leading-relaxed">As they take their holy vows around the sacred fire, be there to bless Rajvi & Jay's happily ever after.</p>
+
+                    <!-- Wedding Day Timeline Itinerary -->
+                    <div class="border-y border-red-500/10 py-4 space-y-3.5">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-stone-400">🚗 Jaan Aagman</span>
+                            <span class="font-semibold text-white bg-red-500/10 border border-red-500/20 px-2 py-0.5 rounded">10:15 AM</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-stone-400">🤝 Hast Melap</span>
+                            <span class="font-semibold text-white bg-red-500/10 border border-red-500/20 px-2 py-0.5 rounded">11:00 AM</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-stone-400">🍽️ Royal Lunch</span>
+                            <span class="font-semibold text-white bg-red-500/10 border border-red-500/20 px-2 py-0.5 rounded">12:00 PM</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-stone-400">👰‍♀️👋 Viday Ceremony</span>
+                            <span class="font-semibold text-white bg-red-500/10 border border-red-500/20 px-2 py-0.5 rounded">03:30 PM</span>
+                        </div>
+                    </div>
+
+                    <!-- Location Segment (CLICK TO GOOGLE MAPS) -->
+                    <div class="bg-neutral-900/80 border border-red-500/20 rounded-xl p-4 shadow-md">
+                        <div class="flex items-start justify-between">
+                            <div class="space-y-1">
+                                <span class="text-[10px] tracking-wider text-red-400 font-semibold block uppercase">Wedding Venue</span>
+                                <h4 class="font-serif-title text-base text-white font-bold">L A SERATA</h4>
+                                <p class="text-xs text-stone-400 max-w-[200px] leading-snug">Ahmedabad, Gujarat, India (Premium Banquet Lawns)</p>
+                            </div>
+                            <div class="bg-red-500 text-neutral-950 p-2.5 rounded-lg flex items-center justify-center shadow-lg">
+                                <i class="fas fa-map-marked-alt text-lg"></i>
+                            </div>
+                        </div>
+                        
+                        <!-- Map Redirection Trigger Button -->
+                        <a href="https://www.google.com/maps/search/LA%20SERATA/@23.0526,72.4789,17z?hl=en" 
+                           target="_blank" 
+                           class="mt-4 w-full bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-semibold text-xs py-3.5 rounded-lg flex items-center justify-center space-x-2 transition duration-300 shadow-md uppercase tracking-wider">
+                            <span>Directions to L A SERATA</span>
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Countdown Timer to Wedding -->
+            <section class="px-6 py-6 text-center">
+                <div class="bg-gradient-to-r from-[#1c0208] via-[#0f0105] to-[#1c0208] border border-amber-500/20 rounded-2xl p-4 shadow-inner">
+                    <h4 class="text-[10px] tracking-[0.3em] text-amber-400 uppercase font-bold mb-3">Count Down to the Big Day</h4>
+                    <div class="grid grid-cols-4 gap-2">
+                        <div class="bg-[#24030b]/80 p-2.5 rounded-xl border border-amber-500/10">
+                            <span id="days" class="text-2xl font-bold font-serif-title text-white">00</span>
+                            <span class="text-[9px] text-stone-500 uppercase tracking-widest block">Days</span>
+                        </div>
+                        <div class="bg-[#24030b]/80 p-2.5 rounded-xl border border-amber-500/10">
+                            <span id="hours" class="text-2xl font-bold font-serif-title text-white">00</span>
+                            <span class="text-[9px] text-stone-500 uppercase tracking-widest block">Hours</span>
+                        </div>
+                        <div class="bg-[#24030b]/80 p-2.5 rounded-xl border border-amber-500/10">
+                            <span id="minutes" class="text-2xl font-bold font-serif-title text-white">00</span>
+                            <span class="text-[9px] text-stone-500 uppercase tracking-widest block">Mins</span>
+                        </div>
+                        <div class="bg-[#24030b]/80 p-2.5 rounded-xl border border-amber-500/10">
+                            <span id="seconds" class="text-2xl font-bold font-serif-title text-white">00</span>
+                            <span class="text-[9px] text-stone-500 uppercase tracking-widest block">Secs</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Warm Regards section -->
+            <section class="px-6 py-8 text-center border-t border-amber-500/10 bg-gradient-to-b from-transparent to-[#1a0107] rounded-b-3xl">
+                <div class="text-xs text-stone-400 tracking-wider">With warm regards from:</div>
+                <div class="font-serif-title text-lg text-white font-bold mt-1">Dipak Parekh & Family</div>
+                <div class="text-[10px] text-amber-500 tracking-[0.2em] mt-1">& all near and dear ones</div>
+            </section>
+
+        </div>
+        <!-- ================= INVITATION CONTENT (END) ================= -->
+    </div>
+
+    <!-- Script functionality -->
+    <script>
+        // Set Countdown Target (Using updated Wedding date: July 7, 2026)
+        const targetDate = new Date("July 7, 2026 19:00:00").getTime();
+
+        // Music Controls
+        const music = document.getElementById("bg-music");
+        const musicBtn = document.getElementById("music-toggle");
+        const musicIcon = document.getElementById("music-icon");
+        let isPlaying = false;
+
+        // Create a custom Web Audio synthesizer that generates relaxing chords procedurally
+        // This is 100% foolproof and never gets blocked by browser CORS or sandbox iframe rules!
+        class AmbientSynthesizer {
+            constructor() {
+                this.ctx = null;
+                this.isPlaying = false;
+                // Elegant, slow relaxing pentatonic sequence representing ambient wedding harp loops
+                this.notes = [
+                    { note: 261.63, duration: 2.2, delay: 0 },    // C4 (Soft peace chord)
+                    { note: 329.63, duration: 2.2, delay: 0.8 },  // E4
+                    { note: 392.00, duration: 2.2, delay: 1.6 },  // G4
+                    { note: 493.88, duration: 2.2, delay: 2.4 },  // B4 (Cmaj7 arpeggio)
+                    { note: 523.25, duration: 2.2, delay: 3.2 },  // C5
+                    { note: 349.23, duration: 2.2, delay: 4.8 },  // F4 (Transition)
+                    { note: 440.00, duration: 2.2, delay: 5.6 },  // A4
+                    { note: 523.25, duration: 2.2, delay: 6.4 },  // C5
+                    { note: 587.33, duration: 2.2, delay: 7.2 },  // D5 (Fmaj9 chord)
+                    { note: 220.00, duration: 2.2, delay: 8.8 },  // A3 (Resolve)
+                    { note: 329.63, duration: 2.2, delay: 9.6 },  // E4
+                    { note: 440.00, duration: 2.2, delay: 10.4 }, // A4
+                    { note: 523.25, duration: 2.2, delay: 11.2 }, // C5
+                    { note: 659.25, duration: 2.2, delay: 12.0 }, // E5 (Am9 harmony)
+                    { note: 293.66, duration: 2.2, delay: 13.6 }, // D4 (Calm return)
+                    { note: 392.00, duration: 2.2, delay: 14.4 }, // G4
+                    { note: 440.00, duration: 2.2, delay: 15.2 }, // A4
+                    { note: 587.33, duration: 2.2, delay: 16.0 }  // D5
+                ];
+                this.loopInterval = null;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            }
+
+            play() {
+                this.init();
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+                this.isPlaying = true;
+                this.playSequence();
+                this.loopInterval = setInterval(() => {
+                    if (this.isPlaying) this.playSequence();
+                }, 18000); // 18 seconds loop
+            }
+
+            playSequence() {
+                const now = this.ctx.currentTime;
+                this.notes.forEach(item => {
+                    this.playTone(item.note, now + item.delay, item.duration);
+                });
+            }
+
+            playTone(frequency, startTime, duration) {
+                if (!this.isPlaying) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                
+                // Sine wave creates a beautiful, calm wind-chime/celeste bell tone
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(frequency, startTime);
+                
+                // Set envelope values for slow attack and organic exponential decay
+                gain.gain.setValueAtTime(0, startTime);
+                gain.gain.linearRampToValueAtTime(0.09, startTime + 0.12); 
+                gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+                
+                osc.start(startTime);
+                osc.stop(startTime + duration + 0.1);
+            }
+
+            pause() {
+                this.isPlaying = false;
+                if (this.loopInterval) {
+                    clearInterval(this.loopInterval);
+                    this.loopInterval = null;
+                }
+            }
+        }
+
+        const synth = new AmbientSynthesizer();
+
+        // Dual Playback controller (Network MP3 with offline Synthesizer fallback)
+        function startAudio() {
+            music.muted = false;
+            
+            // Try network audio first
+            music.play().then(() => {
+                // If standard MP3 works
+                musicIcon.className = "fas fa-volume-up text-lg text-amber-400 animate-pulse";
+                isPlaying = true;
+                synth.pause(); // ensure synth is inactive
+            }).catch(err => {
+                console.warn("Network audio request blocked or failed inside sandbox. Activating procedural offline synthesizer.");
+                // Bypasses sandbox blockades instantly using offline synthetic AudioContext
+                synth.play();
+                musicIcon.className = "fas fa-volume-up text-lg text-amber-400 animate-pulse";
+                isPlaying = true;
+            });
+        }
+
+        // Toggler click event setup
+        musicBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (isPlaying) {
+                music.pause();
+                synth.pause();
+                musicIcon.className = "fas fa-volume-mute text-lg";
+                isPlaying = false;
+            } else {
+                startAudio();
+            }
+        });
+
+        // Open Envelope Action
+        function openEnvelope() {
+            const envelope = document.getElementById("envelope");
+            const envelopeFlap = document.getElementById("envelope-flap");
+            const coverSec = document.getElementById("envelope-section");
+            const invitationContent = document.getElementById("invitation-content");
+
+            // Envelope flap flip animation
+            envelopeFlap.style.transform = "rotateX(180deg)";
+            envelopeFlap.style.zIndex = "10";
+            
+            // Immediately start audio inside the direct touch execution thread to bypass browser security blocks
+            startAudio();
+
+            setTimeout(() => {
+                envelope.classList.add("open");
+                
+                // Transition envelope out and show beautiful inner content
+                setTimeout(() => {
+                    coverSec.style.display = "none";
+                    invitationContent.classList.remove("hidden");
+                    setTimeout(() => {
+                        invitationContent.classList.add("opacity-100");
+                        // Fallback play loop validation
+                        startAudio();
+                    }, 50);
+                }, 800);
+            }, 500);
+        }
+
+        // Event Tab Switcher (Upgraded for 3-tab layout)
+        let activeTheme = 'wedding'; 
+        function switchTab(tabName) {
+            const tabSthapan = document.getElementById("tab-sthapan");
+            const tabHaldi = document.getElementById("tab-haldi");
+            const tabWedding = document.getElementById("tab-wedding");
+            
+            const contentSthapan = document.getElementById("content-sthapan");
+            const contentHaldi = document.getElementById("content-haldi");
+            const contentWedding = document.getElementById("content-wedding");
+
+            // Reset tabs styling
+            tabSthapan.className = "flex-1 py-3 text-center rounded-lg transition duration-300 font-semibold text-[10px] sm:text-xs tracking-wider uppercase text-stone-400";
+            tabHaldi.className = "flex-1 py-3 text-center rounded-lg transition duration-300 font-semibold text-[10px] sm:text-xs tracking-wider uppercase text-stone-400";
+            tabWedding.className = "flex-1 py-3 text-center rounded-lg transition duration-300 font-semibold text-[10px] sm:text-xs tracking-wider uppercase text-stone-400";
+
+            // Hide all content blocks
+            contentSthapan.classList.add("hidden");
+            contentHaldi.classList.add("hidden");
+            contentWedding.classList.add("hidden");
+
+            if (tabName === 'sthapan') {
+                tabSthapan.className = "flex-1 py-3 text-center rounded-lg transition duration-300 font-semibold text-[10px] sm:text-xs tracking-wider uppercase bg-amber-500 text-neutral-950";
+                contentSthapan.classList.remove("hidden");
+                activeTheme = 'sthapan';
+            } else if (tabName === 'haldi') {
+                tabHaldi.className = "flex-1 py-3 text-center rounded-lg transition duration-300 font-semibold text-[10px] sm:text-xs tracking-wider uppercase bg-amber-500 text-neutral-950";
+                contentHaldi.classList.remove("hidden");
+                activeTheme = 'haldi';
+            } else {
+                tabWedding.className = "flex-1 py-3 text-center rounded-lg transition duration-300 font-semibold text-[10px] sm:text-xs tracking-wider uppercase bg-red-600 text-white shadow-lg";
+                contentWedding.classList.remove("hidden");
+                activeTheme = 'wedding';
+            }
+        }
+
+        // Live Countdown Logic
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference < 0) {
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+                return;
+            }
+
+            const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = d < 10 ? '0' + d : d;
+            document.getElementById("hours").innerText = h < 10 ? '0' + h : h;
+            document.getElementById("minutes").innerText = m < 10 ? '0' + m : m;
+            document.getElementById("seconds").innerText = s < 10 ? '0' + s : s;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Falling Flowers Canvas Animation
+        const canvas = document.getElementById("petal-canvas");
+        const ctx = canvas.getContext("2d");
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener("resize", () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const particles = [];
+        const maxParticles = 40;
+
+        class Petal {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * -height - 20;
+                this.size = Math.random() * 8 + 6;
+                this.speedY = Math.random() * 1.5 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 2 - 1;
+                
+                if (activeTheme === 'sthapan') {
+                    // Shading of sacred saffron & yellow gold marigolds
+                    const colors = ['#EAB308', '#F97316', '#F59E0B', '#FCD34D'];
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                } else if (activeTheme === 'haldi') {
+                    // Shading of bright sun yellow marigolds
+                    const colors = ['#F59E0B', '#D97706', '#FBBF24', '#FCD34D'];
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                } else {
+                    // Shading of royal red roses (crimson/reds/rose)
+                    const colors = ['#991B1B', '#B91C1C', '#DC2626', '#F43F5E', '#AA1111'];
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                }
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+
+                if (this.y > height) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                
+                ctx.beginPath();
+                ctx.ellipse(0, 0, this.size, this.size / 1.7, 0, 0, 2 * Math.PI);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Initialize particles
+        for (let i = 0; i < maxParticles; i++) {
+            particles.push(new Petal());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.onload = function() {
+            animate();
+        }
+    </script>
+</body>
+</html>
